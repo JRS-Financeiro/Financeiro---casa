@@ -1,5 +1,7 @@
 # Finanças da Família
 
+> Também neste repositório: [`loja/`](loja/) — página de pedidos do ateliê (crochê e personalizados) com assistente e envio pelo WhatsApp.
+
 Página teste do app para organizar as contas da casa. É um arquivo único (`index.html`), sem servidor, sem instalação.
 
 ## Como usar

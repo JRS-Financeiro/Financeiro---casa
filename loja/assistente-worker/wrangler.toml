@@ -1,0 +1,12 @@
+name = "assistente-atelie"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Endereço onde a página da loja está publicada (sem barra no final).
+# Só pedidos vindos daqui são aceitos. Ex.: "https://seu-usuario.github.io"
+ALLOWED_ORIGIN = "https://seu-usuario.github.io"
+
+# A chave da API NÃO fica aqui. Cadastre com:
+#   npx wrangler secret put ANTHROPIC_API_KEY

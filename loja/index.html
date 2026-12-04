@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ateliê · Faça seu pedido</title>
+<meta name="description" content="Crochê e personalizados feitos à mão. Monte seu pedido e finalize pelo WhatsApp.">
+<meta name="theme-color" content="#b5573f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6f0; --card:#ffffff; --ink:#3b2a24; --muted:#8a776e; --line:#eadfd5;
+  --accent:#b5573f; --accent-soft:#f6e2da; --sage:#6f8f72; --sage-soft:#e4ede3;
+  --radius:18px; --shadow:0 6px 24px rgba(91,52,36,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px, rgba(181,87,63,.07) 1px, transparent 0);background-size:22px 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 140px}
+
+/* topo */
+header.hero{padding:34px 0 18px;text-align:center}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-soft);font-size:32px;margin-bottom:10px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero p{color:var(--muted);margin:8px auto 0;max-width:520px}
+
+/* progresso */
+.steps{display:flex;gap:6px;justify-content:center;margin:18px 0 22px;flex-wrap:wrap}
+.steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.steps span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.steps span.done{background:var(--sage-soft);border-color:var(--sage-soft);color:var(--sage);font-weight:700}
+
+section.step{display:none;animation:fade .25s ease}
+section.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step h2{font-size:24px;margin-bottom:4px}
+.step .sub{color:var(--muted);margin:0 0 18px}
+
+/* cartões */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.type{background:var(--card);border:2px solid transparent;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;text-align:left;transition:.15s}
+.type:hover{transform:translateY(-2px);border-color:var(--accent-soft)}
+.type .ic{font-size:44px}
+.type h3{font-size:22px;margin:10px 0 6px}
+.type p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.item{position:relative;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;transition:.15s;display:flex;flex-direction:column;gap:6px}
+.item:hover{border-color:#e3c6b9}
+.item.sel{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.item.sel::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+.item .em{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--accent-soft)}
+.item.c .em{background:var(--sage-soft)}
+.item h3{font-size:17px;font-family:Nunito,sans-serif;font-weight:700}
+.item small{color:var(--muted);font-size:13.5px}
+.item .price{margin-top:auto;font-weight:700;color:var(--accent);font-size:14px}
+.item .price span{color:var(--muted);font-weight:600}
+
+/* formulário */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.panel h3{font-size:18px;margin-bottom:12px}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+label.f:first-child{margin-top:0}
+label.f em{font-style:normal;font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=number],input[type=date],textarea,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfb;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.swatch.sel{box-shadow:0 0 0 3px var(--accent)}
+.upload{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fffdfb}
+.upload img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:none}
+.upload.has img{display:block}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+.helpbar{display:flex;align-items:center;gap:12px;background:var(--sage-soft);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.helpbar p{margin:0;flex:1;font-size:14.5px}
+.btn{border:none;border-radius:999px;padding:12px 22px;font-weight:700;background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sage{background:var(--sage)}
+.btn.wa{background:#25d366;color:#08311a;font-size:17px;padding:15px 26px;display:inline-flex;gap:10px;align-items:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* resumo */
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.summary dt{color:var(--muted);font-size:14px}
+.summary dd{margin:0;font-weight:600}
+.summary .code{font-family:ui-monospace,monospace;background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+
+/* barra de navegação */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,240,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.nav .in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.nav .info{flex:1;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .info b{color:var(--ink)}
+
+/* assistente */
+.fab{position:fixed;right:18px;bottom:88px;z-index:20;display:flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:13px 18px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 10px 28px rgba(59,42,36,.3)}
+.fab .dot{width:9px;height:9px;border-radius:50%;background:#7ee08d}
+.chat{position:fixed;right:18px;bottom:88px;z-index:30;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 120px));background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(59,42,36,.28);display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+@media(max-width:520px){.chat{right:12px;bottom:12px;height:calc(100vh - 24px)}}
+.chat header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--ink);color:#fff}
+.chat header .av{width:36px;height:36px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:19px}
+.chat header b{display:block}
+.chat header small{opacity:.75;font-size:12px}
+.chat header button{margin-left:auto;background:none;border:none;color:#fff;font-size:24px;line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .picks{display:flex;flex-direction:column;gap:6px;margin-top:8px;white-space:normal}
+.pick{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--accent-soft);background:#fffaf7;border-radius:12px;padding:8px 10px;font-size:14px}
+.pick:hover{border-color:var(--accent)}
+.pick b{flex:1}
+.pick i{font-style:normal;color:var(--accent);font-weight:700;font-size:13px}
+.typing{display:inline-flex;gap:4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;background:#fff}
+.quick button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.compose{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+.compose input{flex:1;border-radius:999px;padding:11px 15px}
+.compose button{border:none;border-radius:50%;width:44px;height:44px;background:var(--accent);color:#fff;font-size:18px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo">🧶</div>
+    <h1 id="shopName">Ateliê</h1>
+    <p id="shopTagline">Crochê e personalizados feitos à mão. Monte seu pedido aqui e finalize com a gente pelo WhatsApp.</p>
+  </header>
+
+  <nav class="steps" id="steps"></nav>
+
+  <!-- 1. tipo -->
+  <section class="step" data-step="0">
+    <h2>O que você procura?</h2>
+    <p class="sub">Escolha o tipo de produto para começar.</p>
+    <div class="types">
+      <button class="type" data-type="croche"><div class="ic">🧶</div><h3>Crochê</h3><p>Amigurumis, bolsas, tapetes, toucas, peças de bebê e mais, feitos ponto a ponto.</p></button>
+      <button class="type" data-type="personalizado"><div class="ic">🎨</div><h3>Personalizados</h3><p>Canecas, chaveiros, camisetas e outras peças com a arte que você quiser.</p></button>
+    </div>
+  </section>
+
+  <!-- 2. modelo -->
+  <section class="step" data-step="1">
+    <h2>Escolha o modelo</h2>
+    <p class="sub" id="modelSub">Toque no modelo que você quer.</p>
+    <div class="helpbar"><span style="font-size:26px">✨</span><p>Em dúvida? A assistente ajuda a escolher pelo presente, ocasião ou orçamento.</p><button class="btn sage" data-ask="modelo">Me ajude</button></div>
+    <div class="grid" id="modelGrid"></div>
+  </section>
+
+  <!-- 3. personalização -->
+  <section class="step" data-step="2">
+    <h2 id="customTitle">Como vai ser a sua peça?</h2>
+    <p class="sub" id="customSub"></p>
+
+    <div id="artBlock">
+      <div class="helpbar"><span style="font-size:26px">💡</span><p>Não sabe qual arte usar? Peça ideias para a assistente.</p><button class="btn sage" data-ask="arte">Ideias de arte</button></div>
+      <div class="panel">
+        <h3>Escolha a arte</h3>
+        <div class="grid" id="artGrid"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="optionsPanel">
+      <h3>Detalhes</h3>
+      <div id="optionsBox"></div>
+
+      <div id="artFields">
+        <label class="f" for="artText">Texto ou nome na peça <em>(opcional)</em></label>
+        <input type="text" id="artText" maxlength="120" placeholder="Ex.: Feliz Dia das Mães, Ana!">
+        <label class="f">Estilo da arte</label>
+        <div class="chips" id="styleChips"></div>
+      </div>
+
+      <div id="colorFields">
+        <label class="f">Cor principal</label>
+        <div class="chips" id="colorChips"></div>
+      </div>
+
+      <label class="f" for="colorsText">Cores ou detalhes que você gostaria <em>(opcional)</em></label>
+      <input type="text" id="colorsText" maxlength="140" placeholder="Ex.: tons de rosa e lilás, com nome bordado">
+
+      <label class="f">Imagem de referência <em>(opcional)</em></label>
+      <label class="upload" id="upload">
+        <img alt="">
+        <div><b id="uploadLabel">Escolher foto</b><div class="note">Ela não sai daqui do seu aparelho. Você envia a foto no WhatsApp ao finalizar.</div></div>
+        <input type="file" id="refFile" accept="image/*" hidden>
+      </label>
+    </div>
+  </section>
+
+  <!-- 4. dados -->
+  <section class="step" data-step="3">
+    <h2>Seus dados</h2>
+    <p class="sub">Só o necessário para a gente preparar o orçamento.</p>
+    <div class="panel">
+      <div class="row">
+        <div><label class="f" for="cName">Seu nome</label><input type="text" id="cName" maxlength="60" autocomplete="name"></div>
+        <div><label class="f" for="cQty">Quantidade</label><input type="number" id="cQty" min="1" max="999" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="row">
+        <div><label class="f" for="cDate">Para quando precisa? <em>(opcional)</em></label><input type="date" id="cDate"></div>
+        <div><label class="f" for="cCity">Cidade / bairro</label><input type="text" id="cCity" maxlength="60"></div>
+      </div>
+      <label class="f">Como prefere receber?</label>
+      <div class="chips" id="deliveryChips"></div>
+      <label class="f" for="cNotes">Observações <em>(opcional)</em></label>
+      <textarea id="cNotes" maxlength="500" placeholder="Algo mais que a gente precise saber?"></textarea>
+      <p class="note" id="dateWarn"></p>
+    </div>
+  </section>
+
+  <!-- 5. resumo -->
+  <section class="step" data-step="4">
+    <h2>Confira seu pedido</h2>
+    <p class="sub">Ao tocar no botão, o WhatsApp abre com a mensagem pronta. É só enviar.</p>
+    <div class="panel summary" id="summary"></div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn wa" id="sendWa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Finalizar pelo WhatsApp</button>
+      <p class="note" id="photoReminder"></p>
+    </div>
+  </section>
+</div>
+
+<div class="nav"><div class="in">
+  <button class="btn ghost" id="backBtn">Voltar</button>
+  <div class="info" id="navInfo"></div>
+  <button class="btn" id="nextBtn">Continuar</button>
+</div></div>
+
+<!-- assistente -->
+<button class="fab" id="fab"><span class="dot"></span>Assistente</button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistente do ateliê">
+  <header><div class="av">🧶</div><div><b>Assistente do ateliê</b><small id="aiMode">Ajuda para escolher modelo e arte</small></div><button id="closeChat" aria-label="Fechar">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form class="compose" id="compose"><input id="ask" placeholder="Escreva sua dúvida..." maxlength="400" autocomplete="off"><button aria-label="Enviar">➤</button></form>
+</div>
+
+<script>
+/* =================================================================
+   CONFIGURAÇÃO DA LOJA — edite aqui
+   ================================================================= */
+const CONFIG = {
+  nomeLoja: "Ateliê",
+  slogan: "Crochê e personalizados feitos à mão. Monte seu pedido aqui e finalize com a gente pelo WhatsApp.",
+  // Número com DDI + DDD, só dígitos. Ex.: 5511987654321
+  whatsapp: "5500000000000",
+  // Endereço do assistente com IA (veja loja/README.md). Vazio = assistente simples, sem IA.
+  assistenteUrl: "",
+  entrega: ["Retirar com a gente", "Entrega na cidade", "Envio pelos Correios"]
+};
+
+/* Catálogo: preços são "a partir de" e o prazo é em dias úteis. Ajuste à vontade. */
+const MODELOS = [
+  // crochê
+  {id:"amigurumi", tipo:"croche", nome:"Amigurumi", em:"🧸", desc:"Bichinhos e bonecos de crochê, do jeitinho que você imaginar.", preco:60, prazo:"7 a 15 dias",
+   tags:["presente","criança","bebê","decoração","namorados","aniversário","fofo"], opcoes:{Tamanho:["P (15 cm)","M (25 cm)","G (35 cm)"]}},
+  {id:"chaveiro-croche", tipo:"croche", nome:"Chaveiro de crochê", em:"🔑", desc:"Mini amigurumis, frutinhas, coraçõezinhos.", preco:15, prazo:"3 a 7 dias",
+   tags:["lembrancinha","barato","festa","quantidade","amiga","professora"], opcoes:{}},
+  {id:"bolsa", tipo:"croche", nome:"Bolsa / bolsinha", em:"👜", desc:"Bolsas de fio de malha ou barbante, transversais e de mão.", preco:90, prazo:"10 a 20 dias",
+   tags:["mulher","moda","presente","mãe","amiga","namorada"], opcoes:{Tamanho:["Pequena","Média","Grande"]}},
+  {id:"tapete", tipo:"croche", nome:"Tapete", em:"🟫", desc:"Tapetes para sala, quarto, banheiro e cozinha.", preco:120, prazo:"15 a 25 dias",
+   tags:["casa","decoração","mãe","avó","casamento"], opcoes:{Formato:["Redondo","Retangular","Oval","Jogo de banheiro"]}},
+  {id:"touca", tipo:"croche", nome:"Touca / gorro", em:"🧢", desc:"Toucas quentinhas para adultos, crianças e bebês.", preco:50, prazo:"5 a 10 dias",
+   tags:["inverno","moda","bebê","criança","pai","namorado"], opcoes:{Tamanho:["Bebê","Infantil","Adulto"]}},
+  {id:"porta-copos", tipo:"croche", nome:"Kit porta-copos", em:"☕", desc:"Kit com 4 ou 6 porta-copos coloridos.", preco:40, prazo:"5 a 10 dias",
+   tags:["casa","presente","barato","amigo secreto","avó","professora"], opcoes:{Quantidade:["4 peças","6 peças"]}},
+  {id:"bebe", tipo:"croche", nome:"Peças de bebê", em:"👶", desc:"Sapatinhos, saída de maternidade, naninha e mantinha.", preco:70, prazo:"10 a 20 dias",
+   tags:["bebê","chá de bebê","maternidade","presente"], opcoes:{Peça:["Sapatinho","Saída de maternidade","Naninha","Mantinha"]}},
+  // personalizados
+  {id:"caneca", tipo:"personalizado", nome:"Caneca de cerâmica", em:"☕", desc:"Caneca branca de 325 ml com a sua arte.", preco:35, prazo:"3 a 5 dias",
+   tags:["presente","mãe","pai","professora","namorados","empresa","aniversário","datas"], opcoes:{Cor:["Branca","Alça e interior coloridos"]}},
+  {id:"caneca-magica", tipo:"personalizado", nome:"Caneca mágica", em:"✨", desc:"Preta por fora; a arte aparece com bebida quente.", preco:50, prazo:"3 a 5 dias",
+   tags:["presente","surpresa","namorados","pai","aniversário"], opcoes:{}},
+  {id:"caneca-infantil", tipo:"personalizado", nome:"Caneca infantil", em:"🥤", desc:"Caneca de polímero que não quebra, ideal para festas.", preco:25, prazo:"5 a 7 dias",
+   tags:["criança","festa","lembrancinha","aniversário","quantidade"], opcoes:{}},
+  {id:"chaveiro-acrilico", tipo:"personalizado", nome:"Chaveiro de acrílico", em:"🔑", desc:"Chaveiro com foto ou arte, dos dois lados.", preco:12, prazo:"3 a 7 dias",
+   tags:["lembrancinha","festa","barato","empresa","casal","quantidade"], opcoes:{Formato:["Retangular","Redondo","Coração"]}},
+  {id:"chaveiro-mdf", tipo:"personalizado", nome:"Chaveiro de MDF", em:"🏷️", desc:"Opção mais econômica para grandes quantidades.", preco:8, prazo:"5 a 10 dias",
+   tags:["lembrancinha","barato","quantidade","festa","empresa","brinde"], opcoes:{}},
+  {id:"camiseta", tipo:"personalizado", nome:"Camiseta estampada", em:"👕", desc:"Camiseta de algodão com a estampa que você escolher.", preco:55, prazo:"5 a 7 dias",
+   tags:["família","evento","empresa","aniversário","pai","namorados","uniforme"], opcoes:{Tamanho:["Infantil 2-14","PP","P","M","G","GG","XG"],"Cor da camiseta":["Branca","Preta","Colorida"]}},
+  {id:"body", tipo:"personalizado", nome:"Body de bebê", em:"🍼", desc:"Body estampado para mesversário, chá revelação e presente.", preco:45, prazo:"5 a 7 dias",
+   tags:["bebê","mesversário","chá de bebê","presente"], opcoes:{Tamanho:["RN","P","M","G"]}},
+  {id:"ecobag", tipo:"personalizado", nome:"Ecobag", em:"🛍️", desc:"Sacola de algodão cru estampada.", preco:35, prazo:"5 a 7 dias",
+   tags:["brinde","empresa","professora","amiga","evento"], opcoes:{}}
+];
+
+const ARTES = [
+  {id:"nome-floral", nome:"Nome com flores", em:"🌸", desc:"Nome ou inicial com moldura floral delicada.", tags:["mãe","avó","amiga","professora","mulher","aniversário"]},
+  {id:"frase", nome:"Frase ou versículo", em:"💬", desc:"Uma frase carinhosa, motivacional ou de fé.", tags:["mãe","pai","presente","empresa","professora"]},
+  {id:"foto", nome:"Sua foto", em:"📷", desc:"Foto da família, do casal, do pet ou de um momento.", tags:["casal","namorados","família","pai","mãe","pet"]},
+  {id:"datas", nome:"Data comemorativa", em:"🎁", desc:"Dia das Mães, dos Pais, Namorados, Natal, Páscoa, Professores.", tags:["datas","natal","páscoa","mãe","pai","namorados","professora"]},
+  {id:"profissao", nome:"Profissão", em:"🩺", desc:"Arte temática para enfermagem, professores, dentistas e outras.", tags:["profissão","formatura","professora","presente"]},
+  {id:"festa", nome:"Tema da festa", em:"🎈", desc:"Arte no tema do aniversário, com nome e idade.", tags:["festa","criança","lembrancinha","aniversário"]},
+  {id:"casal", nome:"Casal", em:"💞", desc:"Ilustração fofa do casal, iniciais ou data especial.", tags:["casal","namorados","casamento","noivado"]},
+  {id:"pet", nome:"Pet", em:"🐾", desc:"Ilustração ou foto do seu bichinho.", tags:["pet","presente","amiga"]},
+  {id:"logo", nome:"Logo da empresa", em:"🏢", desc:"Sua marca para brindes e uniformes.", tags:["empresa","brinde","uniforme","evento"]},
+  {id:"minha-arte", nome:"Já tenho a arte", em:"🖼️", desc:"Você envia a arte pronta pelo WhatsApp.", tags:[]}
+];
+
+const ESTILOS = ["Delicado","Divertido","Minimalista","Colorido","Rústico","Elegante"];
+const CORES = [["Rosa","#f2a7b8"],["Lilás","#c3a6e0"],["Azul","#8fb8e8"],["Verde","#97c49a"],["Amarelo","#f6d77a"],["Vermelho","#d9534f"],["Bege","#e6d3b8"],["Branco","#ffffff"],["Preto","#2b2b2b"],["Colorido","conic-gradient(#f2a7b8,#f6d77a,#97c49a,#8fb8e8,#c3a6e0,#f2a7b8)"]];
+
+/* ================================================================= */
+const STEP_NAMES = ["Tipo","Modelo","Detalhes","Seus dados","Enviar"];
+const state = {step:0, tipo:null, modelo:null, arte:null, estilo:null, cor:null, opcoes:{}, foto:false, entrega:null};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const fmt = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const modelo = () => MODELOS.find(m => m.id === state.modelo);
+const arte = () => ARTES.find(a => a.id === state.arte);
+
+document.title = CONFIG.nomeLoja + " · Faça seu pedido";
+$("#shopName").textContent = CONFIG.nomeLoja;
+$("#shopTagline").textContent = CONFIG.slogan;
+
+/* ---------- navegação ---------- */
+function canAdvance(){
+  switch(state.step){
+    case 0: return !!state.tipo;
+    case 1: return !!state.modelo;
+    case 2: {
+      const m = modelo(); if(!m) return false;
+      if(m.tipo === "personalizado" && !state.arte) return false;
+      return Object.keys(m.opcoes).every(k => state.opcoes[k]);
+    }
+    case 3: return $("#cName").value.trim().length > 1 && +$("#cQty").value >= 1 && !!state.entrega;
+    default: return true;
+  }
+}
+function missingHint(){
+  const m = modelo();
+  switch(state.step){
+    case 0: return "Escolha crochê ou personalizado";
+    case 1: return "Escolha um modelo";
+    case 2: if(m && m.tipo==="personalizado" && !state.arte) return "Escolha uma arte";
+            return "Escolha " + Object.keys(m.opcoes).filter(k=>!state.opcoes[k]).map(k=>k.toLowerCase()).join(" e ");
+    case 3: return !$("#cName").value.trim() ? "Diga seu nome" : !state.entrega ? "Escolha como receber" : "";
+  }
+  return "";
+}
+function go(step){
+  state.step = Math.max(0, Math.min(4, step));
+  $$("section.step").forEach(s => s.classList.toggle("on", +s.dataset.step === state.step));
+  if(state.step === 1) renderModels();
+  if(state.step === 2) renderCustom();
+  if(state.step === 4) renderSummary();
+  renderNav();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderNav(){
+  $("#steps").innerHTML = STEP_NAMES.map((n,i) =>
+    `<span class="${i===state.step?"on":i<state.step?"done":""}">${i+1}. ${n}</span>`).join("");
+  $("#backBtn").style.visibility = state.step === 0 ? "hidden" : "visible";
+  $("#nextBtn").classList.toggle("hidden", state.step === 4);
+  const ok = canAdvance();
+  $("#nextBtn").disabled = !ok;
+  const m = modelo();
+  $("#navInfo").innerHTML = !ok ? esc(missingHint()) :
+    m ? `<b>${esc(m.nome)}</b>${arte() ? " · " + esc(arte().nome) : ""} · a partir de ${fmt(m.preco)}` : "";
+}
+$("#backBtn").onclick = () => go(state.step - 1);
+$("#nextBtn").onclick = () => canAdvance() && go(state.step + 1);
+
+/* ---------- passo 1 ---------- */
+function setTipo(tipo){
+  if(state.tipo !== tipo){ state.tipo = tipo; state.modelo = null; state.arte = null; state.opcoes = {}; }
+}
+$$(".type").forEach(b => b.onclick = () => { setTipo(b.dataset.type); go(1); });
+
+/* ---------- passo 2 ---------- */
+function renderModels(){
+  $("#modelSub").textContent = state.tipo === "croche" ? "Peças de crochê feitas à mão. Os valores são a partir de, e o orçamento final vem pelo WhatsApp." : "Peças personalizadas com a sua arte. Os valores são a partir de, e o orçamento final vem pelo WhatsApp.";
+  $("#modelGrid").innerHTML = MODELOS.filter(m => m.tipo === state.tipo).map(m => `
+    <button class="item ${m.tipo==="croche"?"c":""} ${m.id===state.modelo?"sel":""}" data-id="${m.id}">
+      <div class="em">${m.em}</div><h3>${esc(m.nome)}</h3><small>${esc(m.desc)}</small>
+      <div class="price">a partir de ${fmt(m.preco)} <span>· ${esc(m.prazo)}</span></div>
+    </button>`).join("");
+  $$("#modelGrid .item").forEach(b => b.onclick = () => { selectModel(b.dataset.id); });
+}
+function selectModel(id){
+  const m = MODELOS.find(x => x.id === id); if(!m) return;
+  setTipo(m.tipo);
+  if(state.modelo !== id){ state.modelo = id; state.opcoes = {}; }
+  if(state.step === 1) renderModels();
+  if(state.step === 2) renderCustom();
+  renderNav();
+}
+
+/* ---------- passo 3 ---------- */
+function renderCustom(){
+  const m = modelo(); const pers = m.tipo === "personalizado";
+  $("#customTitle").textContent = pers ? "Escolha a arte" : "Como vai ser o seu " + m.nome.toLowerCase() + "?";
+  $("#customSub").textContent = pers ? "Escolha um tema. A arte final é criada para você e enviada para aprovação antes de produzir." : "Conte as cores e o tamanho. Se tiver uma foto de referência, melhor ainda.";
+  $("#artBlock").classList.toggle("hidden", !pers);
+  $("#artFields").classList.toggle("hidden", !pers);
+  $("#colorFields").classList.toggle("hidden", pers);
+  $("#artText").placeholder = pers ? "Ex.: Feliz Dia das Mães, Ana!" : "";
+
+  $("#artGrid").innerHTML = ARTES.map(a => `
+    <button class="item ${a.id===state.arte?"sel":""}" data-id="${a.id}">
+      <div class="em">${a.em}</div><h3>${esc(a.nome)}</h3><small>${esc(a.desc)}</small>
+    </button>`).join("");
+  $$("#artGrid .item").forEach(b => b.onclick = () => selectArt(b.dataset.id));
+
+  $("#optionsBox").innerHTML = Object.entries(m.opcoes).map(([k, vals]) => `
+    <label class="f">${esc(k)}</label>
+    <div class="chips" data-opt="${esc(k)}">${vals.map(v => `<button class="chip ${state.opcoes[k]===v?"sel":""}" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>`).join("");
+  $$("#optionsBox .chips").forEach(c => c.onclick = e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    state.opcoes[c.dataset.opt] = b.dataset.v; renderCustom();
+  });
+
+  $("#styleChips").innerHTML = ESTILOS.map(s => `<button class="chip ${state.estilo===s?"sel":""}" data-v="${s}">${s}</button>`).join("");
+  $("#colorChips").innerHTML = CORES.map(([n,c]) => `<button class="swatch ${state.cor===n?"sel":""}" data-v="${n}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join("");
+  renderNav();
+}
+function selectArt(id){
+  if(!ARTES.some(a => a.id === id)) return;
+  state.arte = id;
+  if(state.step === 2) renderCustom();
+  renderNav();
+}
+$("#styleChips").onclick = e => { const b = e.target.closest(".chip"); if(b){ state.estilo = state.estilo===b.dataset.v ? null : b.dataset.v; renderCustom(); } };
+$("#colorChips").onclick = e => { const b = e.target.closest(".swatch"); if(b){ state.cor = state.cor===b.dataset.v ? null : b.dataset.v; renderCustom(); } };
+$("#refFile").onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { $("#upload img").src = r.result; $("#upload").classList.add("has"); $("#uploadLabel").textContent = f.name; state.foto = true; };
+  r.readAsDataURL(f);
+};
+
+/* ---------- passo 4 ---------- */
+$("#deliveryChips").innerHTML = CONFIG.entrega.map(v => `<button class="chip" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+$("#deliveryChips").onclick = e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  state.entrega = b.dataset.v;
+  $$("#deliveryChips .chip").forEach(c => c.classList.toggle("sel", c === b));
+  renderNav();
+};
+["#cName","#cQty","#cCity","#cNotes"].forEach(s => $(s).addEventListener("input", renderNav));
+$("#cDate").min = new Date().toISOString().slice(0,10);
+$("#cDate").addEventListener("change", () => {
+  const m = modelo(); const v = $("#cDate").value; if(!m || !v){ $("#dateWarn").textContent = ""; return; }
+  const dias = Math.ceil((new Date(v + "T12:00") - new Date()) / 864e5);
+  const min = parseInt(m.prazo, 10);
+  $("#dateWarn").textContent = dias < min ? `⚠️ O prazo normal deste modelo é de ${m.prazo}. Vamos ver no WhatsApp se dá para encaixar.` : "";
+});
+
+/* ---------- passo 5 ---------- */
+function orderCode(){
+  const d = new Date();
+  return "P" + String(d.getDate()).padStart(2,"0") + String(d.getMonth()+1).padStart(2,"0") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+}
+let code = null;
+function lines(){
+  const m = modelo(), a = arte();
+  const L = [];
+  L.push(["Tipo", m.tipo === "croche" ? "Crochê" : "Personalizado"]);
+  L.push(["Modelo", m.nome + ` (a partir de ${fmt(m.preco)})`]);
+  Object.entries(state.opcoes).forEach(([k,v]) => L.push([k, v]));
+  if(a) L.push(["Arte", a.nome]);
+  if($("#artText").value.trim() && m.tipo==="personalizado") L.push(["Texto na peça", $("#artText").value.trim()]);
+  if(state.estilo && m.tipo==="personalizado") L.push(["Estilo", state.estilo]);
+  if(state.cor && m.tipo==="croche") L.push(["Cor principal", state.cor]);
+  if($("#colorsText").value.trim()) L.push(["Cores/detalhes", $("#colorsText").value.trim()]);
+  L.push(["Quantidade", $("#cQty").value]);
+  if($("#cDate").value) L.push(["Para quando", new Date($("#cDate").value + "T12:00").toLocaleDateString("pt-BR")]);
+  L.push(["Receber", state.entrega + ($("#cCity").value.trim() ? " · " + $("#cCity").value.trim() : "")]);
+  if($("#cNotes").value.trim()) L.push(["Observações", $("#cNotes").value.trim()]);
+  if(state.foto) L.push(["Referência", "vou enviar a foto aqui no WhatsApp"]);
+  return L;
+}
+function renderSummary(){
+  code = code || orderCode();
+  $("#summary").innerHTML = `<dl><dt>Pedido</dt><dd><span class="code">${code}</span></dd><dt>Nome</dt><dd>${esc($("#cName").value.trim())}</dd>` +
+    lines().map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("") + `</dl>`;
+  $("#photoReminder").textContent = state.arte === "foto" || state.arte === "minha-arte" || state.arte === "logo" || state.foto
+    ? "📎 Depois de enviar a mensagem, mande também a foto ou a arte na conversa." : "";
+}
+$("#sendWa").onclick = () => {
+  const msg = `Olá! Quero fazer um pedido 😊\n\n*Pedido ${code}*\n*Nome:* ${$("#cName").value.trim()}\n` +
+    lines().map(([k,v]) => `*${k}:* ${v}`).join("\n") + `\n\nPode me passar o orçamento?`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+/* =================================================================
+   ASSISTENTE
+   Com CONFIG.assistenteUrl preenchido, conversa com a IA (Claude) pelo
+   servidor em loja/assistente-worker. Sem ele, usa as regras locais abaixo.
+   ================================================================= */
+const chat = {hist:[], busy:false, iaOk: !!CONFIG.assistenteUrl};
+$("#aiMode").textContent = chat.iaOk ? "Com inteligência artificial · responde na hora" : "Ajuda para escolher modelo e arte";
+
+function openChat(topic){
+  $("#chat").classList.add("on"); $("#fab").classList.add("hidden");
+  if(!chat.hist.length && !$("#msgs").children.length){
+    addMsg("bot", esc("Oi! Sou a assistente do " + CONFIG.nomeLoja + " 🧶\nPosso ajudar a escolher o modelo e a arte. Para quem é a peça e qual a ocasião?"));
+  }
+  if(topic === "modelo") userSay(state.tipo === "croche" ? "Me ajude a escolher uma peça de crochê" : "Me ajude a escolher um modelo personalizado");
+  else if(topic === "arte") userSay(`Me dê ideias de arte para ${modelo() ? "a " + modelo().nome.toLowerCase() : "a peça"}`);
+  setQuick();
+  setTimeout(() => $("#ask").focus(), 50);
+}
+$("#fab").onclick = () => openChat();
+$("#closeChat").onclick = () => { $("#chat").classList.remove("on"); $("#fab").classList.remove("hidden"); };
+$$("[data-ask]").forEach(b => b.onclick = () => openChat(b.dataset.ask));
+
+function setQuick(){
+  const q = state.step >= 2 && modelo()?.tipo === "personalizado"
+    ? ["Ideias de arte para mãe","Arte para lembrancinha","Frase bonita para caneca","Qual estilo combina?"]
+    : ["Presente até R$ 50","Lembrancinha de festa","Presente para bebê","Brinde para empresa","Qual o prazo?"];
+  $("#quick").innerHTML = q.map(t => `<button>${esc(t)}</button>`).join("");
+}
+$("#quick").onclick = e => { const b = e.target.closest("button"); if(b) userSay(b.textContent); };
+$("#compose").onsubmit = e => { e.preventDefault(); if(chat.busy) return; const v = $("#ask").value.trim(); if(v){ $("#ask").value = ""; userSay(v); } };
+
+function addMsg(cls, html){
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  $("#msgs").appendChild(d); $("#msgs").scrollTop = 1e9; return d;
+}
+function userSay(text){
+  if(chat.busy) return;
+  addMsg("me", esc(text));
+  chat.hist.push({role:"user", content:text});
+  respond(text);
+}
+function botSay(text){
+  chat.hist.push({role:"assistant", content:text});
+  const picks = [];
+  const clean = text.replace(/\[\[(modelo|arte):([a-z0-9-]+)\]\]/g, (_, kind, id) => {
+    const obj = (kind === "modelo" ? MODELOS : ARTES).find(x => x.id === id);
+    if(obj && !picks.some(p => p.id === id)) picks.push({kind, ...obj});
+    return obj ? obj.nome : "";
+  }).replace(/\n{3,}/g, "\n\n").trim();
+  const d = addMsg("bot", esc(clean).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
+  if(picks.length){
+    const box = document.createElement("div"); box.className = "picks";
+    picks.forEach(p => {
+      const b = document.createElement("button"); b.className = "pick";
+      b.innerHTML = `<span>${p.em}</span><b>${esc(p.nome)}</b><i>${p.kind==="modelo" ? "Escolher" : "Usar arte"}</i>`;
+      b.onclick = () => applyPick(p);
+      box.appendChild(b);
+    });
+    d.appendChild(box);
+  }
+}
+function applyPick(p){
+  if(p.kind === "modelo"){
+    selectModel(p.id); go(2);
+    addMsg("bot", `Pronto, escolhi **${esc(p.nome)}** para você.`.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"));
+  } else {
+    if(!modelo() || modelo().tipo !== "personalizado"){ addMsg("bot", "Primeiro escolha um modelo personalizado (caneca, chaveiro, camiseta...), depois aplico a arte."); return; }
+    selectArt(p.id); if(state.step !== 2) go(2);
+    addMsg("bot", `Arte <b>${esc(p.nome)}</b> selecionada. Se quiser, escreva o texto da peça no campo de detalhes.`);
+  }
+  setQuick();
+}
+
+async function respond(text){
+  chat.busy = true;
+  const t = addMsg("bot", '<span class="typing"><span></span><span></span><span></span></span>');
+  let reply = null;
+  if(chat.iaOk){
+    try{
+      const r = await fetch(CONFIG.assistenteUrl, {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({mensagens: chat.hist.slice(-12), contexto: contexto()})});
+      if(r.ok){ reply = (await r.json()).resposta || null; }
+    }catch(_){}
+  } else {
+    await new Promise(r => setTimeout(r, 450));
+  }
+  if(!reply) reply = localAssistant(text);
+  t.remove();
+  botSay(reply);
+  chat.busy = false;
+}
+
+/* contexto enviado para a IA: catálogo e o que o cliente já escolheu */
+function contexto(){
+  const m = modelo(), a = arte();
+  return {
+    loja: CONFIG.nomeLoja,
+    etapa: STEP_NAMES[state.step],
+    escolhido: {tipo: state.tipo, modelo: m ? m.nome : null, arte: a ? a.nome : null, opcoes: state.opcoes, estilo: state.estilo, cor: state.cor},
+    modelos: MODELOS.map(x => `${x.id} | ${x.tipo} | ${x.nome} | a partir de R$ ${x.preco} | prazo ${x.prazo} | ${x.desc}${Object.keys(x.opcoes).length ? " | opções: " + Object.entries(x.opcoes).map(([k,v]) => k + ": " + v.join("/")).join("; ") : ""}`),
+    artes: ARTES.map(x => `${x.id} | ${x.nome} | ${x.desc}`),
+    estilos: ESTILOS,
+    entrega: CONFIG.entrega
+  };
+}
+
+/* ---------- assistente local (sem IA) ---------- */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const SINONIMOS = {
+  "mãe":["mae","mamae","sogra","dia das maes"], "pai":["pai","papai","sogro","dia dos pais"], "avó":["avo","vovo"],
+  "bebê":["bebe","recem","nenem","maternidade","gestante"], "criança":["crianca","filho","filha","sobrinh","infantil","menino","menina","kids"],
+  "namorados":["namorad","marido","esposa","noiv","amor","dia dos namorados"], "casal":["casal","noiv","casamento","bodas"],
+  "professora":["professor","prof","escola","creche"], "empresa":["empresa","cliente","loja","marca","corporativ","funcionari","equipe"],
+  "brinde":["brinde","evento","congresso"], "lembrancinha":["lembranc","lembrancinha","convidad","padrinho"],
+  "festa":["festa","aniversario","niver","batizado","chá","cha de"], "amiga":["amig"], "pet":["pet","cachorr","gat","dog"],
+  "casa":["casa","cozinha","sala","banheiro","quarto","decor"], "inverno":["frio","inverno"], "natal":["natal","fim de ano"],
+  "páscoa":["pascoa"], "profissão":["enferm","medic","dentist","advog","formatura","profiss"], "mulher":["mulher","ela","menina"],
+  "chá de bebê":["cha de bebe","cha revelacao"], "mesversário":["mesversario"], "família":["familia","familiar"], "amigo secreto":["amigo secreto","amigo oculto"],
+  "presente":["presente","presentear","dar de presente"], "barato":["barat","economic","em conta","simples"], "quantidade":["muitas","varias","quantidade","unidades"]
+};
+function detectTags(t){
+  const n = norm(t);
+  return Object.entries(SINONIMOS).filter(([, ws]) => ws.some(w => n.includes(w))).map(([k]) => k);
+}
+function detectBudget(t){
+  const m = norm(t).match(/(?:r\$\s*|ate\s*|até\s*)(\d{1,4})/) || norm(t).match(/(\d{1,4})\s*(?:reais|conto)/);
+  return m ? +m[1] : null;
+}
+function localAssistant(text){
+  const n = norm(text), tags = detectTags(text), budget = detectBudget(text);
+  const m = modelo();
+
+  if(/prazo|demora|quantos dias|quando fica|entrega/.test(n) && !tags.length){
+    return m ? `O prazo do ${m.nome.toLowerCase()} é de ${m.prazo} úteis, contando da aprovação da arte e do pagamento. Formas de receber: ${CONFIG.entrega.join(", ")}.`
+             : "Os personalizados ficam prontos em 3 a 10 dias úteis, e o crochê leva de 3 a 25 dias, conforme a peça. Escolha um modelo que eu digo o prazo exato.";
+  }
+  if(/preco|valor|quanto custa|orcamento|pagamento|pix|cartao/.test(n) && !tags.length && !budget){
+    return (m ? `O ${m.nome.toLowerCase()} sai a partir de ${fmt(m.preco)}. ` : "") + "O valor final depende do tamanho, da quantidade e da arte. Você recebe o orçamento certinho pelo WhatsApp ao finalizar o pedido.";
+  }
+
+  const wantsArt = /arte|ideia|frase|estampa|desenho|tema|estilo|texto/.test(n) || (state.step === 2 && m?.tipo === "personalizado");
+  if(wantsArt){
+    if(/estilo/.test(n)) return "Para presentes carinhosos, o estilo **Delicado** (traços finos, tons suaves) é o mais pedido. Para crianças e festas, **Divertido** ou **Colorido**. Para empresas e quem gosta de algo discreto, **Minimalista** ou **Elegante**.";
+    if(/frase/.test(n)) return "Algumas ideias de frase:\n• \"Mãe, seu amor é meu lugar favorito\"\n• \"Café, fé e gratidão\"\n• \"Melhor pai do mundo, oficialmente\"\n• \"Ensinar é um ato de amor\" (professores)\n• \"Hoje é dia de ser feliz\"\n\nGostou de alguma? Use a arte [[arte:frase]] e escreva a frase no campo de texto.";
+    const artes = rank(ARTES, tags).slice(0, 3);
+    const lista = (artes.length ? artes : ARTES.filter(a => ["nome-floral","frase","foto"].includes(a.id))).map(a => `[[arte:${a.id}]]`).join(" ");
+    return (tags.length ? `Para ${tags.slice(0,2).join(" e ")}, estas artes ficam lindas:` : "Estas são as artes mais pedidas:") + "\n" + lista +
+      "\n\nDica: combine com um nome ou uma frase curta. A arte final é enviada para você aprovar antes de produzir.";
+  }
+
+  let pool = MODELOS;
+  if(/croch/.test(n)) pool = MODELOS.filter(x => x.tipo === "croche");
+  else if(/caneca|chaveiro|camiseta|personaliz|estampa/.test(n)) pool = MODELOS.filter(x => x.tipo === "personalizado");
+  else if(state.tipo) pool = MODELOS.filter(x => x.tipo === state.tipo);
+  if(budget) pool = pool.filter(x => x.preco <= budget);
+  if(!pool.length) return `Não tenho ${state.tipo === "croche" ? "peças de crochê" : "modelos"} a partir de ${fmt(budget)}. O mais em conta é ${[...MODELOS].sort((a,b)=>a.preco-b.preco).slice(0,2).map(x => `[[modelo:${x.id}]]`).join(" ")}.`;
+  const best = rank(pool, tags).slice(0, 3);
+  if(!tags.length && !budget){
+    return "Me conta um pouco mais: é para quem (mãe, criança, bebê, casal, empresa...) e para qual ocasião? Se tiver um valor em mente, também ajuda.\n\nEnquanto isso, os mais pedidos:\n" +
+      (best.length ? best : pool.slice(0,3)).map(x => `[[modelo:${x.id}]] (a partir de ${fmt(x.preco)})`).join("\n");
+  }
+  return `Para ${[...tags.slice(0,2), budget ? "até " + fmt(budget) : null].filter(Boolean).join(", ")}, eu sugiro:\n` +
+    best.map(x => `[[modelo:${x.id}]] (a partir de ${fmt(x.preco)}, ${x.prazo})`).join("\n") +
+    "\n\nToque em um para escolher.";
+}
+function rank(list, tags){
+  return list.map(x => ({x, s: x.tags.filter(t => tags.includes(t)).length}))
+    .filter(o => o.s > 0 || !tags.length).sort((a,b) => b.s - a.s).map(o => o.x);
+}
+
+go(0);
+</script>
+</body>
+</html>
