@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TM Crochê Pedidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and elegant: a handmade boutique taking a commission
+   IDEA the hangtag tied to a finished piece: the order fills in as a stitched tag
+   PICTURE berry band with yarn balls, hook and a running strand; the live tag beside the steps
+   COLOUR white ground, deep berry dominant, blush support, marigold accent
+   TYPE DM Serif Display + Manrope
+   LAYOUT band header; steps left 2/3, sticky tag right 1/3; phone: band, steps, slim tag bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170d12);--ink:light-dark(#2a1520,#f6e9ee);--mut:light-dark(#7d6370,#bfa5b1);
+--berry:light-dark(#7b1e4f,#a8336f);--deep:light-dark(#5a1238,#2a0f1d);--blush:light-dark(#f8e6ec,#2b1720);
+--line:light-dark(#ecd7df,#3c2430);--card:light-dark(#ffffff,#1f1219);--gold:#f2a93b;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+
+/* cabeçalho */
+.top{background:var(--deep);color:#fbeef3;position:relative;overflow:hidden;padding-bottom:0}
+.top .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px}
+.brand{grid-column:1/-1;align-self:start;display:flex;align-items:center;gap:12px;margin-bottom:clamp(8px,3vw,32px)}
+.brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px}
+.brand a{margin-left:auto;color:#fbeef3;text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px}
+.brand a:hover{background:rgba(255,255,255,.08)}
+.top h1{font-size:clamp(36px,5.4vw,58px)}
+.top p{max-width:34em;color:#e9c9d7;margin:14px 0 clamp(28px,4vw,52px);font-size:17px}
+.scene{height:clamp(200px,22vw,290px);position:relative;align-self:end}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* corpo */
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.prog{display:flex;gap:6px;margin-bottom:26px}
+.prog button{flex:1;border:0;background:none;padding:0;text-align:left;font-size:13px;color:var(--mut);font-weight:600}
+.prog button::before{content:"";display:block;height:4px;border-radius:4px;background:var(--line);margin-bottom:8px}
+.prog button.done::before,.prog button.on::before{background:var(--berry)}
+.prog button.on{color:var(--ink)}
+.prog button:disabled{cursor:default}
+.step{display:none}.step.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step h2{font-size:clamp(30px,3.6vw,40px)}
+.lead{color:var(--mut);margin:8px 0 22px;max-width:38em}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.type{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:0;overflow:hidden;text-align:left;transition:border-color .2s,transform .2s}
+.type:hover{border-color:var(--berry);transform:translateY(-2px)}
+.type .art{width:100%;height:150px;background:var(--blush);display:block}
+.type .tx{display:block;padding:18px 20px 22px}
+.type h3{font-size:28px}
+.type p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.item{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;transition:border-color .2s}
+.item:hover{border-color:color-mix(in srgb,var(--berry) 50%,var(--line))}
+.item.sel{border-color:var(--berry);box-shadow:0 0 0 3px color-mix(in srgb,var(--berry) 18%,transparent)}
+.item .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--berry);margin-bottom:4px}
+.item.sel .ic{background:var(--berry);color:#fff}
+.item b{font-size:16px}
+.item small{color:var(--mut);font-size:14px;line-height:1.4}
+.item .pr{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.item .pr span{color:var(--mut);font-weight:500}
+.ask{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 16px;margin-bottom:18px;background:var(--blush)}
+.ask p{margin:0;flex:1;font-size:15px}
+.ask svg{color:var(--berry)}
+.panel{border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--card);margin-top:16px}
+.panel h3{font-size:22px;margin-bottom:6px}
+label.f{display:block;font-weight:700;font-size:14px;margin:16px 0 8px}
+label.f span{font-weight:500;color:var(--mut)}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);outline:none}
+input:focus,textarea:focus,button:focus-visible{border-color:var(--berry);outline:2px solid color-mix(in srgb,var(--berry) 35%,transparent);outline-offset:1px}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}
+.chip.sel{background:var(--berry);border-color:var(--berry);color:#fff}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
+.sw.sel{box-shadow:0 0 0 3px var(--berry)}
+.up{display:flex;align-items:center;gap:14px;border:1.5px dashed var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.up img{width:60px;height:60px;border-radius:10px;object-fit:cover;display:none}
+.up.has img{display:block}
+.up small,.note{color:var(--mut);font-size:13.5px;display:block}
+.btn{min-height:46px;border:0;border-radius:999px;padding:12px 22px;font-weight:700;background:var(--berry);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:flex;gap:10px;align-items:center;margin-top:24px}
+.nav .hint{flex:1;color:var(--mut);font-size:14px}
+.hidden{display:none!important}
+.wa{background:#1f8f4e;font-size:17px;padding:15px 26px}
+
+/* etiqueta */
+.tagw{position:sticky;top:20px}
+.tag{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px 22px 22px 22px;padding:44px 22px 22px;box-shadow:0 1px 0 var(--line)}
+.tag::before{content:"";position:absolute;inset:8px;border:1.5px dashed color-mix(in srgb,var(--berry) 40%,transparent);border-radius:16px;pointer-events:none}
+.hole{position:absolute;top:16px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tag h3{font-size:26px;text-align:center}
+.tag .sub{text-align:center;color:var(--mut);font-size:13.5px;margin:4px 0 16px}
+.tag dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:14.5px}
+.tag dt{color:var(--mut)}
+.tag dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.tag .tot{border-top:1.5px dashed var(--line);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.tag .tot b{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;color:var(--berry);white-space:nowrap}
+.tag .empty{text-align:center;color:var(--mut);font-size:14.5px;padding:10px 0}
+.howto{background:var(--blush)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.how div{display:flex;gap:14px}
+.how svg{color:var(--berry);width:30px;height:30px}
+.how b{display:block;font-size:17px;margin-bottom:2px}
+.how p{margin:0;color:var(--mut);font-size:15px}
+footer{background:var(--deep);color:#e9c9d7;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+footer b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;color:#fff;margin-right:auto}
+footer a{color:#fff}
+
+/* assistente */
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;min-height:52px;border:0;border-radius:999px;padding:12px 20px 12px 14px;background:var(--berry);color:#fff;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(90,18,56,.35)}
+.chat{position:fixed;right:18px;bottom:18px;z-index:30;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100% - 36px));background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 24px 70px rgba(42,21,32,.3);display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.chat header{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--deep);color:#fff}
+.chat header small{display:block;color:#e9c9d7;font-size:13px}
+.chat header button{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.b{background:var(--blush);border-bottom-left-radius:4px}
+.m.u{background:var(--berry);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.picks{display:flex;flex-direction:column;gap:6px;margin-top:10px;white-space:normal}
+.pick{display:flex;align-items:center;gap:10px;min-height:48px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;font-size:14.5px}
+.pick svg{color:var(--berry);width:22px;height:22px}
+.pick b{flex:1}
+.pick i{font-style:normal;color:var(--berry);font-weight:700;font-size:13.5px}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0}
+.quick button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;font-size:13.5px;min-height:38px}
+.compose{display:flex;gap:8px;padding:10px 12px 12px}
+.compose input{flex:1;border-radius:999px}
+.compose button{width:46px;height:46px;border-radius:50%;border:0;background:var(--berry);color:#fff;display:grid;place-items:center}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.step.on,.dots i{animation:none}.type{transition:none}}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.tagw{position:static;order:-1}.tag{padding:36px 18px 16px}.tag dl{display:none}.tag .sub{margin-bottom:0}.tag .tot{margin-top:10px}.tagw.vazio{display:none}}
+@media(max-width:700px){.top .in{grid-template-columns:minmax(0,1fr);gap:0}.top p{margin-bottom:8px}.scene{height:170px}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.types{grid-template-columns:minmax(0,1fr)}.type .art{height:110px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.item{padding:13px}.fab span{display:none}.fab{padding:12px 14px}.brand a span{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-caneca" viewBox="0 0 24 24"><path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5c0 1 1 1 1 2M12.5 3.5c0 1 1 1 1 2"/></symbol>
+ <symbol id="i-magica" viewBox="0 0 24 24"><path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M10.5 11l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7zM19 2.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/></symbol>
+ <symbol id="i-copo" viewBox="0 0 24 24"><path d="M6.5 7h11l-1.6 13H8.1zM12 7l2.5-4.5M7 11h10"/></symbol>
+ <symbol id="i-chaveiro" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3.5"/><path d="M9.6 9.4l2.4-.6 7.2 7.2a1.8 1.8 0 0 1 0 2.6l-1.2 1.2a1.8 1.8 0 0 1-2.6 0L8.2 12.6z"/></symbol>
+ <symbol id="i-mdf" viewBox="0 0 24 24"><path d="M4 10V4h6l10 10-6 6z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+ <symbol id="i-camiseta" viewBox="0 0 24 24"><path d="M8.5 3.5 3 6.5l2 4 3-1.2V20.5h8V9.3l3 1.2 2-4-5.5-3a3.5 3.5 0 0 1-7 0z"/></symbol>
+ <symbol id="i-body" viewBox="0 0 24 24"><path d="M8.5 3.5 3 6.5l2 4 3-1.2V15l1.5 5.5h2L12 18l.5 2.5h2L16 15V9.3l3 1.2 2-4-5.5-3a3.5 3.5 0 0 1-7 0z"/></symbol>
+ <symbol id="i-ecobag" viewBox="0 0 24 24"><path d="M5 9h14l-1 11.5H6zM9 9V7a3 3 0 0 1 6 0v2"/></symbol>
+ <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6zM8 10a4 4 0 0 1 8 0M7 13.5h10M6.5 17h11"/></symbol>
+ <symbol id="i-urso" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><circle cx="6.5" cy="7.5" r="2.3"/><circle cx="17.5" cy="7.5" r="2.3"/><path d="M10 12.5v.1M14 12.5v.1M10.5 16a2 2 0 0 0 3 0"/></symbol>
+ <symbol id="i-touca" viewBox="0 0 24 24"><path d="M5 16.5a7 7 0 0 1 14 0zM4 16.5h16v3.5H4zM8 16.5v3.5M12 16.5v3.5M16 16.5v3.5"/><circle cx="12" cy="5.5" r="2"/></symbol>
+ <symbol id="i-tapete" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><ellipse cx="12" cy="12" rx="6" ry="4"/><ellipse cx="12" cy="12" rx="2.6" ry="1.6"/></symbol>
+ <symbol id="i-portacopos" viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5.5"/><circle cx="15" cy="14.5" r="5.5"/><circle cx="15" cy="14.5" r="2.5"/></symbol>
+ <symbol id="i-sapatinho" viewBox="0 0 24 24"><path d="M4 16c0-5 2-9 6-9h1.5v4.5c3.5 0 8.5 1 8.5 5v2H4zM4 18.5h16M11.5 7.5l2-2"/></symbol>
+ <symbol id="i-flor" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8a2.6 2.6 0 1 1 0-5 2.6 2.6 0 1 1 0 5M14.2 10a2.6 2.6 0 1 1 5 0 2.6 2.6 0 1 1-5 0M12 12.2a2.6 2.6 0 1 1 0 5 2.6 2.6 0 1 1 0-5M9.8 10a2.6 2.6 0 1 1-5 0 2.6 2.6 0 1 1 5 0M12 17v4.5M12 19.5c-1.5-1.5-3-1.5-4-1"/></symbol>
+ <symbol id="i-frase" viewBox="0 0 24 24"><path d="M5 7h5v5c0 3-2 5-4.5 6M14 7h5v5c0 3-2 5-4.5 6"/></symbol>
+ <symbol id="i-foto" viewBox="0 0 24 24"><path d="M3.5 8h4l1.5-2.5h6L16.5 8h4v11h-17z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+ <symbol id="i-presente" viewBox="0 0 24 24"><path d="M4 9h16v4H4zM5.5 13h13v7.5h-13zM12 9v11.5M12 9c-1.5-3-5-4-5-1.5S12 9 12 9zM12 9c1.5-3 5-4 5-1.5S12 9 12 9z"/></symbol>
+ <symbol id="i-profissao" viewBox="0 0 24 24"><path d="M3.5 8h17v11.5h-17zM9 8V5h6v3M3.5 13h17M11 12v2h2v-2"/></symbol>
+ <symbol id="i-balao" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="5.5" ry="6.5"/><path d="M11 15.5h2l-1 1.5zM12 17c-1 2 1 3 0 4.5"/></symbol>
+ <symbol id="i-casal" viewBox="0 0 24 24"><path d="M9 19s-6-3.8-6-8.4A3.4 3.4 0 0 1 9 8.4a3.4 3.4 0 0 1 6 2.2"/><path d="M16 21s-5-3-5-6.8A2.8 2.8 0 0 1 16 12.4a2.8 2.8 0 0 1 5 1.8C21 18 16 21 16 21z"/></symbol>
+ <symbol id="i-pet" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><circle cx="6" cy="10.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/></symbol>
+ <symbol id="i-empresa" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M2.5 21h19M7 8h1M10 8h1M7 12h1M10 12h1M7 16h1M10 16h1M17 13h.5M17 17h.5"/></symbol>
+ <symbol id="i-arte" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17z"/><circle cx="9" cy="10" r="1.8"/><path d="m3.5 17 5-4.5 4 3.5 3-2.5 5 4"/></symbol>
+ <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9zM18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+ <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.1"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.4 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></symbol>
+ <symbol id="i-agulha" viewBox="0 0 24 24"><path d="M5 19 17.5 6.5a2 2 0 0 1 3 0 2 2 0 0 1 0 2.8L18 11.5l-1-1M5 19l-1.5 1.5"/><path d="M14 4c-5 1-8 4-8 7"/></symbol>
+ <symbol id="i-envio" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="M10 13.5 21 3"/></symbol>
+ <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="band top">
+ <div class="in">
+  <div class="brand"><svg class="i" style="width:34px;height:34px"><use href="#i-agulha"/></svg><b id="bName">TM Crochê</b>
+   <a href="https://www.instagram.com/_tm_croche" target="_blank" rel="noopener"><svg class="i" style="width:20px;height:20px"><use href="#i-insta"/></svg><span>@_tm_croche</span></a></div>
+  <div>
+   <h1>Peças feitas à mão, do seu jeito</h1>
+   <p>Crochê e personalizados feitos um a um. Monte o seu pedido em poucos passos e finalize com a gente pelo WhatsApp.</p>
+  </div>
+  <div class="scene"><svg id="scene" viewBox="0 0 600 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in main">
+  <div>
+   <div class="prog" id="prog"></div>
+
+   <section class="step" data-s="0">
+    <h2>O que você procura?</h2>
+    <p class="lead">Escolha a linha de produto para começar.</p>
+    <div class="types">
+     <button class="type" data-type="croche"><svg class="art" id="artCroche" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"></svg><span class="tx"><h3>Crochê</h3><p>Amigurumis, bolsas, tapetes, toucas e peças de bebê, feitos ponto a ponto.</p></span></button>
+     <button class="type" data-type="personalizado"><svg class="art" id="artPers" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"></svg><span class="tx"><h3>Personalizados</h3><p>Canecas, chaveiros, camisetas e ecobags com a arte que você escolher.</p></span></button>
+    </div>
+   </section>
+
+   <section class="step" data-s="1">
+    <h2>Escolha o modelo</h2>
+    <p class="lead" id="modelLead"></p>
+    <div class="ask"><svg class="i"><use href="#i-brilho"/></svg><p>Em dúvida? A assistente sugere pelo presente, ocasião ou orçamento.</p><button class="btn" data-ask="modelo">Me ajude</button></div>
+    <div class="grid" id="models"></div>
+   </section>
+
+   <section class="step" data-s="2">
+    <h2 id="cTitle"></h2>
+    <p class="lead" id="cLead"></p>
+    <div id="artBox">
+     <div class="ask"><svg class="i"><use href="#i-brilho"/></svg><p>Quer ideias de arte, frase ou estilo? Peça para a assistente.</p><button class="btn" data-ask="arte">Ideias</button></div>
+     <div class="grid" id="arts"></div>
+    </div>
+    <div class="panel">
+     <h3>Detalhes da peça</h3>
+     <div id="opts"></div>
+     <div id="artFields">
+      <label class="f" for="artText">Texto ou nome na peça <span>(opcional)</span></label>
+      <input type="text" id="artText" maxlength="120" placeholder="Ex.: Feliz Dia das Mães, Ana!">
+      <label class="f">Estilo da arte</label><div class="chips" id="styles"></div>
+     </div>
+     <div id="colorFields"><label class="f">Cor principal</label><div class="chips" id="colors"></div></div>
+     <label class="f" for="extra">Cores ou detalhes <span>(opcional)</span></label>
+     <input type="text" id="extra" maxlength="140" placeholder="Ex.: tons de rosa e lilás, com laço">
+     <label class="f">Foto de referência <span>(opcional)</span></label>
+     <label class="up" id="up"><img alt=""><div><b id="upName">Escolher imagem</b><small>Fica só no seu aparelho. Você envia a foto no WhatsApp ao finalizar.</small></div><input type="file" id="file" accept="image/*" hidden></label>
+    </div>
+   </section>
+
+   <section class="step" data-s="3">
+    <h2>Seus dados</h2>
+    <p class="lead">Só o necessário para preparar o orçamento.</p>
+    <div class="panel" style="margin-top:0">
+     <div class="two">
+      <div><label class="f" for="cName">Seu nome</label><input type="text" id="cName" maxlength="60" autocomplete="name"></div>
+      <div><label class="f" for="cQty">Quantidade</label><input type="number" id="cQty" min="1" max="999" value="1" inputmode="numeric"></div>
+      <div><label class="f" for="cDate">Para quando? <span>(opcional)</span></label><input type="date" id="cDate"></div>
+      <div><label class="f" for="cCity">Cidade e bairro</label><input type="text" id="cCity" maxlength="60"></div>
+     </div>
+     <label class="f">Como prefere receber?</label><div class="chips" id="deliv"></div>
+     <label class="f" for="cNotes">Observações <span>(opcional)</span></label>
+     <textarea id="cNotes" maxlength="500"></textarea>
+     <p class="note" id="dWarn"></p>
+    </div>
+   </section>
+
+   <section class="step" data-s="4">
+    <h2>Tudo pronto</h2>
+    <p class="lead">Toque no botão: o WhatsApp abre com o pedido escrito. É só enviar e receber o orçamento.</p>
+    <div class="nav" style="margin-top:0;flex-wrap:wrap">
+     <a class="btn wa" id="wa" target="_blank" rel="noopener"><svg class="i"><use href="#i-zap"/></svg>Finalizar pelo WhatsApp</a>
+     <button class="btn ghost" id="copy">Copiar mensagem</button>
+    </div>
+    <p class="note" id="photoNote" style="margin-top:12px"></p>
+    <div class="panel"><h3>Mensagem que será enviada</h3><p id="msgPrev" style="white-space:pre-wrap;margin:8px 0 0;font-size:15px"></p></div>
+   </section>
+
+   <div class="nav" id="nav"><button class="btn ghost" id="back">Voltar</button><span class="hint" id="hint"></span><button class="btn" id="next">Continuar<svg class="i" style="width:20px;height:20px"><use href="#i-seta"/></svg></button></div>
+  </div>
+
+  <aside class="tagw"><div class="tag" id="tag"><span class="hole"></span><h3>Seu pedido</h3><p class="sub" id="tagSub"></p><dl id="tagList"></dl><div class="tot"><span>A partir de</span><b id="tagTot">—</b></div></div></aside>
+ </div>
+</main>
+
+<section class="band howto"><div class="in how">
+ <div><svg class="i"><use href="#i-brilho"/></svg><span><b>Você monta o pedido</b><p>Escolhe a peça, a arte e as cores. A assistente ajuda se bater a dúvida.</p></span></div>
+ <div><svg class="i"><use href="#i-zap"/></svg><span><b>A gente confirma no WhatsApp</b><p>Você recebe o orçamento final e a arte para aprovar antes de produzir.</p></span></div>
+ <div><svg class="i"><use href="#i-agulha"/></svg><span><b>Feito à mão para você</b><p>Cada peça é produzida uma a uma e entregue do jeito que você escolheu.</p></span></div>
+</div></section>
+
+<footer class="band"><div class="in"><b>TM Crochê</b><span>Instagram <a href="https://www.instagram.com/_tm_croche" target="_blank" rel="noopener">@_tm_croche</a></span><span>Versão de teste: preços, prazos e WhatsApp são de exemplo.</span></div></footer>
+
+<button class="fab" id="fab"><svg class="i"><use href="#i-brilho"/></svg><span>Assistente</span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistente TM Crochê">
+ <header><svg class="i"><use href="#i-brilho"/></svg><div><b>Assistente TM Crochê</b><small id="aiMode">Ajuda com modelo e arte</small></div><button id="close" aria-label="Fechar">×</button></header>
+ <div class="msgs" id="msgs"></div>
+ <div class="quick" id="quick"></div>
+ <form class="compose" id="compose"><input type="text" id="ask" placeholder="Escreva sua dúvida..." maxlength="400" autocomplete="off"><button aria-label="Enviar"><svg class="i" style="width:20px;height:20px"><use href="#i-envio"/></svg></button></form>
+</div>
+
+<script>
+{
+const CONFIG = {loja:"TM Crochê", whatsapp:"5500000000000", entrega:["Retirar com a gente","Entrega na cidade","Envio pelos Correios"]};
+
+const MODELOS = [
+ {id:"amigurumi",tipo:"croche",nome:"Amigurumi",ic:"urso",desc:"Bichinhos e bonecos do jeitinho que você imaginar.",preco:60,prazo:"7 a 15 dias",tags:["presente","criança","bebê","decoração","namorados","aniversário"],op:{Tamanho:["P · 15 cm","M · 25 cm","G · 35 cm"]}},
+ {id:"chaveiro-croche",tipo:"croche",nome:"Chaveiro de crochê",ic:"chaveiro",desc:"Mini amigurumis, frutinhas e corações.",preco:15,prazo:"3 a 7 dias",tags:["lembrancinha","barato","festa","quantidade","amiga","professora"],op:{}},
+ {id:"bolsa",tipo:"croche",nome:"Bolsa",ic:"bolsa",desc:"Fio de malha ou barbante, transversal ou de mão.",preco:90,prazo:"10 a 20 dias",tags:["mulher","moda","presente","mãe","amiga","namorados"],op:{Tamanho:["Pequena","Média","Grande"]}},
+ {id:"tapete",tipo:"croche",nome:"Tapete",ic:"tapete",desc:"Para sala, quarto, banheiro e cozinha.",preco:120,prazo:"15 a 25 dias",tags:["casa","decoração","mãe","avó","casamento"],op:{Formato:["Redondo","Retangular","Oval","Jogo de banheiro"]}},
+ {id:"touca",tipo:"croche",nome:"Touca",ic:"touca",desc:"Quentinha, para adultos, crianças e bebês.",preco:50,prazo:"5 a 10 dias",tags:["inverno","moda","bebê","criança","pai","namorados"],op:{Tamanho:["Bebê","Infantil","Adulto"]}},
+ {id:"porta-copos",tipo:"croche",nome:"Kit porta-copos",ic:"portacopos",desc:"Jogo de 4 ou 6 peças coloridas.",preco:40,prazo:"5 a 10 dias",tags:["casa","presente","barato","amigo secreto","avó","professora"],op:{Quantidade:["4 peças","6 peças"]}},
+ {id:"bebe",tipo:"croche",nome:"Peças de bebê",ic:"sapatinho",desc:"Sapatinho, saída de maternidade, naninha, mantinha.",preco:70,prazo:"10 a 20 dias",tags:["bebê","chá de bebê","presente"],op:{Peça:["Sapatinho","Saída de maternidade","Naninha","Mantinha"]}},
+ {id:"caneca",tipo:"personalizado",nome:"Caneca de cerâmica",ic:"caneca",desc:"Branca, 325 ml, com a sua arte.",preco:35,prazo:"3 a 5 dias",tags:["presente","mãe","pai","professora","namorados","empresa","aniversário","datas"],op:{Acabamento:["Toda branca","Alça e interior coloridos"]}},
+ {id:"caneca-magica",tipo:"personalizado",nome:"Caneca mágica",ic:"magica",desc:"A arte aparece com bebida quente.",preco:50,prazo:"3 a 5 dias",tags:["presente","namorados","pai","aniversário"],op:{}},
+ {id:"caneca-infantil",tipo:"personalizado",nome:"Caneca infantil",ic:"copo",desc:"Polímero que não quebra, ideal para festas.",preco:25,prazo:"5 a 7 dias",tags:["criança","festa","lembrancinha","aniversário","quantidade"],op:{}},
+ {id:"chaveiro-acrilico",tipo:"personalizado",nome:"Chaveiro de acrílico",ic:"chaveiro",desc:"Foto ou arte nos dois lados.",preco:12,prazo:"3 a 7 dias",tags:["lembrancinha","festa","barato","empresa","casal","quantidade"],op:{Formato:["Retangular","Redondo","Coração"]}},
+ {id:"chaveiro-mdf",tipo:"personalizado",nome:"Chaveiro de MDF",ic:"mdf",desc:"O mais econômico para grandes quantidades.",preco:8,prazo:"5 a 10 dias",tags:["lembrancinha","barato","quantidade","festa","empresa"],op:{}},
+ {id:"camiseta",tipo:"personalizado",nome:"Camiseta",ic:"camiseta",desc:"Algodão, com a estampa que você escolher.",preco:55,prazo:"5 a 7 dias",tags:["família","empresa","aniversário","pai","namorados","evento"],op:{Tamanho:["Infantil 2-14","PP","P","M","G","GG","XG"],Cor:["Branca","Preta","Colorida"]}},
+ {id:"body",tipo:"personalizado",nome:"Body de bebê",ic:"body",desc:"Para mesversário, chá revelação e presente.",preco:45,prazo:"5 a 7 dias",tags:["bebê","chá de bebê","presente"],op:{Tamanho:["RN","P","M","G"]}},
+ {id:"ecobag",tipo:"personalizado",nome:"Ecobag",ic:"ecobag",desc:"Sacola de algodão cru estampada.",preco:35,prazo:"5 a 7 dias",tags:["empresa","professora","amiga","evento"],op:{}}
+];
+const ARTES = [
+ {id:"nome-floral",nome:"Nome com flores",ic:"flor",desc:"Nome ou inicial com moldura floral.",tags:["mãe","avó","amiga","professora","mulher","aniversário"]},
+ {id:"frase",nome:"Frase ou versículo",ic:"frase",desc:"Carinhosa, motivacional ou de fé.",tags:["mãe","pai","presente","empresa","professora"]},
+ {id:"foto",nome:"Sua foto",ic:"foto",desc:"Família, casal, pet ou um momento.",tags:["casal","namorados","família","pai","mãe","pet"]},
+ {id:"datas",nome:"Data comemorativa",ic:"presente",desc:"Mães, Pais, Namorados, Natal, Páscoa.",tags:["datas","mãe","pai","namorados","professora"]},
+ {id:"profissao",nome:"Profissão",ic:"profissao",desc:"Enfermagem, professores, dentistas e mais.",tags:["profissão","formatura","professora"]},
+ {id:"festa",nome:"Tema da festa",ic:"balao",desc:"No tema do aniversário, com nome e idade.",tags:["festa","criança","lembrancinha","aniversário"]},
+ {id:"casal",nome:"Casal",ic:"casal",desc:"Ilustração do casal, iniciais ou data.",tags:["casal","namorados","casamento"]},
+ {id:"pet",nome:"Pet",ic:"pet",desc:"Ilustração ou foto do seu bichinho.",tags:["pet","presente","amiga"]},
+ {id:"logo",nome:"Logo da empresa",ic:"empresa",desc:"Sua marca em brindes e uniformes.",tags:["empresa","evento"]},
+ {id:"minha-arte",nome:"Já tenho a arte",ic:"arte",desc:"Você envia a arte pronta.",tags:[]}
+];
+const ESTILOS = ["Delicado","Divertido","Minimalista","Colorido","Rústico","Elegante"];
+const CORES = [["Rosa","#f2a7b8"],["Lilás","#c3a6e0"],["Azul","#8fb8e8"],["Verde","#97c49a"],["Amarelo","#f6d77a"],["Vermelho","#c8323b"],["Bege","#e6d3b8"],["Branco","#ffffff"],["Preto","#2b2b2b"],["Colorido","conic-gradient(#f2a7b8,#f6d77a,#97c49a,#8fb8e8,#c3a6e0,#f2a7b8)"]];
+const PASSOS = ["Linha","Modelo","Detalhes","Dados","Enviar"];
+
+const st = {s:0,tipo:null,modelo:null,arte:null,estilo:null,cor:null,op:{},foto:null,entrega:null};
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ico = (n, c="i") => `<svg class="${c}"><use href="#i-${n}"/></svg>`;
+const M = () => MODELOS.find(m => m.id === st.modelo), A = () => ARTES.find(a => a.id === st.arte);
+const val = id => $(id).value.trim();
+
+/* ---------- ilustrações ---------- */
+function yarn(cx, cy, r, base, light, dark){
+ let s = `<ellipse cx="${cx+r*.15}" cy="${cy+r*.95}" rx="${r*.95}" ry="${r*.16}" fill="#000" opacity=".18"/>`;
+ s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${base}"/>`;
+ s += `<path d="M${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx+r} ${cy} A${r} ${r} 0 0 1 ${cx} ${cy+r} A${r*.8} ${r} 0 0 0 ${cx} ${cy-r}" fill="${dark}" opacity=".35"/>`;
+ for(let k=0;k<7;k++){const a=-60+k*20, o=r*(.25+k*.09);
+  s += `<path d="M${cx-r*.92} ${cy-o*.6+k*2} Q${cx} ${cy-r*.2-o+k*9} ${cx+r*.9} ${cy-o*.3+k*6}" fill="none" stroke="${k%2?light:dark}" stroke-width="${r*.045}" opacity=".7" transform="rotate(${a/3} ${cx} ${cy})"/>`;}
+ for(let k=0;k<4;k++) s += `<path d="M${cx-r*.5+k*r*.3} ${cy-r*.85} Q${cx-r*.1+k*r*.25} ${cy} ${cx-r*.55+k*r*.35} ${cy+r*.85}" fill="none" stroke="${light}" stroke-width="${r*.04}" opacity=".55"/>`;
+ return s + `<circle cx="${cx-r*.35}" cy="${cy-r*.4}" r="${r*.18}" fill="#fff" opacity=".12"/>`;
+}
+$("#scene").innerHTML =
+ `<path d="M-20 250 C 80 180 150 300 250 230 S 420 150 470 210 S 560 290 640 220" fill="none" stroke="#f2a93b" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>` +
+ `<g transform="rotate(-28 400 170)"><rect x="250" y="164" width="300" height="10" rx="5" fill="#e9c9d7"/><rect x="250" y="164" width="300" height="4" rx="2" fill="#fff" opacity=".5"/><path d="M550 164 q14 0 14 9 q0 6-8 6" fill="none" stroke="#e9c9d7" stroke-width="7" stroke-linecap="round"/><rect x="300" y="160" width="70" height="18" rx="9" fill="#a8336f"/></g>` +
+ yarn(300, 238, 82, "#d8527f", "#f7b5cb", "#7b1e4f") + yarn(470, 250, 70, "#f2a93b", "#ffd892", "#b86f12") + yarn(160, 272, 48, "#f8e6ec", "#ffffff", "#c79aac") +
+ `<path d="M300 320 C 320 300 380 305 400 285 S 440 260 470 250" fill="none" stroke="#f7b5cb" stroke-width="4"/>`;
+$("#artCroche").innerHTML = `<rect width="300" height="150" fill="var(--blush)"/>` + yarn(95,95,50,"#d8527f","#f7b5cb","#7b1e4f") + yarn(185,105,38,"#f2a93b","#ffd892","#b86f12") + `<path d="M120 60 L270 20" stroke="var(--berry)" stroke-width="6" stroke-linecap="round"/><path d="M270 20 q8 -2 9 4" stroke="var(--berry)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+$("#artPers").innerHTML = `<rect width="300" height="150" fill="var(--blush)"/><ellipse cx="150" cy="136" rx="70" ry="9" fill="#000" opacity=".12"/>` +
+ `<path d="M190 60 h16 a22 22 0 0 1 0 44 h-16" fill="none" stroke="#e2d5da" stroke-width="10"/><rect x="100" y="40" width="96" height="94" rx="10" fill="#fff"/><rect x="100" y="40" width="22" height="94" rx="10" fill="#efe6ea"/>` +
+ `<circle cx="148" cy="82" r="20" fill="#d8527f"/><circle cx="160" cy="92" r="14" fill="#f2a93b" opacity=".9"/><path d="M128 112 h44" stroke="var(--berry)" stroke-width="5" stroke-linecap="round"/><path d="M60 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M240 40 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2a93b"/>`;
+
+/* ---------- navegação ---------- */
+function ready(s = st.s){
+ const m = M();
+ if(s === 0) return !!st.tipo;
+ if(s === 1) return !!m;
+ if(s === 2) return !!m && (m.tipo !== "personalizado" || !!st.arte) && Object.keys(m.op).every(k => st.op[k]);
+ if(s === 3) return val("#cName").length > 1 && +$("#cQty").value >= 1 && !!st.entrega;
+ return true;
+}
+function hint(){
+ const m = M();
+ if(st.s === 0) return "Escolha uma linha";
+ if(st.s === 1) return "Escolha um modelo";
+ if(st.s === 2){ if(m.tipo === "personalizado" && !st.arte) return "Escolha uma arte"; return "Falta: " + Object.keys(m.op).filter(k => !st.op[k]).join(", ").toLowerCase(); }
+ if(st.s === 3) return val("#cName").length < 2 ? "Diga seu nome" : !st.entrega ? "Escolha como receber" : "";
+ return "";
+}
+function go(s){
+ st.s = Math.max(0, Math.min(4, s));
+ $$(".step").forEach(e => e.classList.toggle("on", +e.dataset.s === st.s));
+ if(st.s === 1) drawModels();
+ if(st.s === 2) drawCustom();
+ if(st.s === 4) drawSend();
+ refresh();
+ if(window.scrollY > 300) $("main").scrollIntoView({behavior:"smooth"});
+}
+function refresh(){
+ let max = 0; while(max < 4 && ready(max)) max++;
+ $("#prog").innerHTML = PASSOS.map((n,i) => `<button ${i>max?"disabled":""} class="${i===st.s?"on":i<st.s?"done":""}" data-g="${i}">${n}</button>`).join("");
+ $("#back").style.visibility = st.s ? "visible" : "hidden";
+ $("#next").classList.toggle("hidden", st.s === 4);
+ $("#next").disabled = !ready();
+ $("#hint").textContent = ready() ? "" : hint();
+ drawTag();
+}
+$("#prog").onclick = e => { const b = e.target.closest("button"); if(b && !b.disabled) go(+b.dataset.g); };
+$("#back").onclick = () => go(st.s - 1);
+$("#next").onclick = () => ready() && go(st.s + 1);
+
+/* ---------- etiqueta ---------- */
+function linhas(){
+ const m = M(), a = A(), L = [];
+ if(!m) return L;
+ L.push(["Linha", m.tipo === "croche" ? "Crochê" : "Personalizado"], ["Modelo", m.nome]);
+ Object.entries(st.op).forEach(([k,v]) => L.push([k, v]));
+ if(a && m.tipo === "personalizado") L.push(["Arte", a.nome]);
+ if(val("#artText") && m.tipo === "personalizado") L.push(["Texto", val("#artText")]);
+ if(st.estilo && m.tipo === "personalizado") L.push(["Estilo", st.estilo]);
+ if(st.cor && m.tipo === "croche") L.push(["Cor", st.cor]);
+ if(val("#extra")) L.push(["Detalhes", val("#extra")]);
+ L.push(["Quantidade", $("#cQty").value || "1"]);
+ if($("#cDate").value) L.push(["Para quando", new Date($("#cDate").value + "T12:00").toLocaleDateString("pt-BR")]);
+ if(st.entrega) L.push(["Receber", st.entrega + (val("#cCity") ? ", " + val("#cCity") : "")]);
+ if(val("#cNotes")) L.push(["Observações", val("#cNotes")]);
+ if(st.foto) L.push(["Referência", "envio a foto na conversa"]);
+ return L;
+}
+function drawTag(){
+ const m = M(), q = Math.max(1, +$("#cQty").value || 1);
+ $(".tagw").classList.toggle("vazio", !m);
+ $("#tagSub").textContent = m ? `${m.nome} · prazo ${m.prazo}` : st.tipo ? (st.tipo === "croche" ? "Crochê" : "Personalizado") + " · escolha o modelo" : "Feito à mão por TM Crochê";
+ $("#tagList").innerHTML = m ? linhas().map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("") : `<div class="empty" style="grid-column:1/-1">As suas escolhas aparecem aqui.</div>`;
+ $("#tagTot").textContent = m ? brl(m.preco * q) : "—";
+}
+
+/* ---------- passo 1 e 2 ---------- */
+function setTipo(t){ if(st.tipo !== t){ st.tipo = t; st.modelo = null; st.arte = null; st.op = {}; } }
+$$(".type").forEach(b => b.onclick = () => { setTipo(b.dataset.type); go(1); });
+function drawModels(){
+ $("#modelLead").textContent = st.tipo === "croche" ? "Valores a partir de. O orçamento final chega pelo WhatsApp." : "Valores a partir de, já com a arte. O orçamento final chega pelo WhatsApp.";
+ $("#models").innerHTML = MODELOS.filter(m => m.tipo === st.tipo).map(m => `<button class="item ${m.id===st.modelo?"sel":""}" data-id="${m.id}"><span class="ic">${ico(m.ic)}</span><b>${esc(m.nome)}</b><small>${esc(m.desc)}</small><span class="pr">${brl(m.preco)} <span>· ${m.prazo}</span></span></button>`).join("");
+}
+$("#models").onclick = e => { const b = e.target.closest(".item"); if(b) pickModel(b.dataset.id); };
+function pickModel(id){
+ const m = MODELOS.find(x => x.id === id); if(!m) return;
+ setTipo(m.tipo);
+ if(st.modelo !== id){ st.modelo = id; st.op = {}; }
+ if(st.s === 1) drawModels(); if(st.s === 2) drawCustom();
+ refresh();
+}
+
+/* ---------- passo 3 ---------- */
+function drawCustom(){
+ const m = M(), p = m.tipo === "personalizado";
+ $("#cTitle").textContent = p ? "Escolha a arte" : "Como vai ser a sua peça";
+ $("#cLead").textContent = p ? "A arte final é criada para você e enviada para aprovação antes de produzir." : "Conte a cor e o tamanho. Uma foto de referência ajuda muito.";
+ $("#artBox").classList.toggle("hidden", !p); $("#artFields").classList.toggle("hidden", !p); $("#colorFields").classList.toggle("hidden", p);
+ $("#arts").innerHTML = ARTES.map(a => `<button class="item ${a.id===st.arte?"sel":""}" data-id="${a.id}"><span class="ic">${ico(a.ic)}</span><b>${esc(a.nome)}</b><small>${esc(a.desc)}</small></button>`).join("");
+ $("#opts").innerHTML = Object.entries(m.op).map(([k,vs]) => `<label class="f">${esc(k)}</label><div class="chips" data-k="${esc(k)}">${vs.map(v => `<button class="chip ${st.op[k]===v?"sel":""}" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>`).join("");
+ $("#styles").innerHTML = ESTILOS.map(s => `<button class="chip ${st.estilo===s?"sel":""}" data-v="${s}">${s}</button>`).join("");
+ $("#colors").innerHTML = CORES.map(([n,c]) => `<button class="sw ${st.cor===n?"sel":""}" data-v="${n}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join("");
+ refresh();
+}
+$("#arts").onclick = e => { const b = e.target.closest(".item"); if(b) pickArt(b.dataset.id); };
+function pickArt(id){ if(ARTES.some(a => a.id === id)){ st.arte = id; if(st.s === 2) drawCustom(); refresh(); } }
+$("#opts").onclick = e => { const b = e.target.closest(".chip"); if(b){ st.op[b.parentNode.dataset.k] = b.dataset.v; drawCustom(); } };
+$("#styles").onclick = e => { const b = e.target.closest(".chip"); if(b){ st.estilo = st.estilo === b.dataset.v ? null : b.dataset.v; drawCustom(); } };
+$("#colors").onclick = e => { const b = e.target.closest(".sw"); if(b){ st.cor = st.cor === b.dataset.v ? null : b.dataset.v; drawCustom(); } };
+$("#file").onchange = e => {
+ const f = e.target.files[0]; if(!f) return;
+ st.foto = f; $("#up img").src = URL.createObjectURL(f); $("#up").classList.add("has"); $("#upName").textContent = f.name; refresh();
+};
+
+/* ---------- passo 4 ---------- */
+$("#deliv").innerHTML = CONFIG.entrega.map(v => `<button class="chip" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+$("#deliv").onclick = e => { const b = e.target.closest(".chip"); if(!b) return; st.entrega = b.dataset.v; $$("#deliv .chip").forEach(c => c.classList.toggle("sel", c === b)); refresh(); };
+["#cName","#cQty","#cCity","#cNotes","#artText","#extra"].forEach(q => $(q).addEventListener("input", refresh));
+{ const d = new Date(); $("#cDate").min = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+$("#cDate").onchange = () => {
+ const m = M(), v = $("#cDate").value; refresh();
+ if(!m || !v){ $("#dWarn").textContent = ""; return; }
+ const dias = Math.ceil((new Date(v + "T12:00") - Date.now()) / 864e5);
+ $("#dWarn").textContent = dias < parseInt(m.prazo, 10) ? `O prazo normal deste modelo é de ${m.prazo} úteis. Vamos ver no WhatsApp se dá para encaixar.` : "";
+};
+
+/* ---------- passo 5 ---------- */
+const code = "TM" + (() => { const d = new Date(); return String(d.getDate()).padStart(2,"0") + String(d.getMonth()+1).padStart(2,"0"); })() + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+function mensagem(){
+ return `Olá, TM Crochê! Quero fazer um pedido.\n\nPedido ${code}\nNome: ${val("#cName")}\n` + linhas().map(([k,v]) => `${k}: ${v}`).join("\n") + `\n\nPode me passar o orçamento?`;
+}
+function drawSend(){
+ const t = mensagem();
+ $("#msgPrev").textContent = t;
+ $("#wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+ $("#photoNote").textContent = st.foto || ["foto","minha-arte","logo"].includes(st.arte) ? "Depois de enviar a mensagem, mande também a foto ou a arte na conversa." : "";
+}
+$("#copy").onclick = async () => { try{ await navigator.clipboard.writeText(mensagem()); $("#copy").textContent = "Copiada"; }catch{ $("#copy").textContent = "Selecione o texto abaixo"; } setTimeout(() => $("#copy").textContent = "Copiar mensagem", 2200); };
+
+/* ================= ASSISTENTE ================= */
+const chat = {hist:[], busy:false, ai:null};
+window.claude?.use?.("sample")?.then(s => { chat.ai = s; $("#aiMode").textContent = s ? "Com inteligência artificial" : "Ajuda com modelo e arte"; }).catch(() => {});
+function openChat(topic){
+ $("#chat").classList.add("on"); $("#fab").classList.add("hidden");
+ if(!$("#msgs").children.length) bubble("b", "Oi! Sou a assistente da TM Crochê. Posso ajudar a escolher o modelo, a arte e as cores. Para quem é a peça e qual a ocasião?");
+ if(topic === "modelo") say(st.tipo === "croche" ? "Me ajude a escolher uma peça de crochê" : "Me ajude a escolher um modelo personalizado");
+ if(topic === "arte") say(`Me dê ideias de arte para ${M() ? "a " + M().nome.toLowerCase() : "a peça"}`);
+ quick();
+}
+$("#fab").onclick = () => openChat();
+$("#close").onclick = () => { $("#chat").classList.remove("on"); $("#fab").classList.remove("hidden"); };
+$$("[data-ask]").forEach(b => b.onclick = () => openChat(b.dataset.ask));
+function quick(){
+ const q = st.s >= 2 && M()?.tipo === "personalizado" ? ["Ideias para Dia das Mães","Frase bonita para caneca","Qual estilo combina?","Arte para lembrancinha"] : ["Presente até R$ 50","Lembrancinha de festa","Presente para bebê","Brinde para empresa","Qual o prazo?"];
+ $("#quick").innerHTML = q.map(t => `<button>${esc(t)}</button>`).join("");
+}
+$("#quick").onclick = e => { const b = e.target.closest("button"); if(b) say(b.textContent); };
+$("#compose").onsubmit = e => { e.preventDefault(); if(chat.busy) return; const v = val("#ask"); if(v){ $("#ask").value = ""; say(v); } };
+function bubble(cls, text){ const d = document.createElement("div"); d.className = "m " + cls; d.textContent = text; $("#msgs").append(d); $("#msgs").scrollTop = 1e9; return d; }
+const TOK = /\[\[(modelo|arte):([a-z0-9-]+)\]\]/g;
+const nameOf = (k, id) => ((k === "modelo" ? MODELOS : ARTES).find(x => x.id === id) || {}).nome || "";
+function render(d, text, final){
+ const picks = [];
+ d.textContent = text.replace(TOK, (_, k, id) => { const n = nameOf(k, id); if(n && !picks.some(p => p.id === id)) picks.push({k, id}); return n; }).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[\[[^\]]*$/, "").trim();
+ if(final && picks.length){
+  const box = document.createElement("div"); box.className = "picks";
+  box.innerHTML = picks.slice(0,4).map(p => { const o = (p.k === "modelo" ? MODELOS : ARTES).find(x => x.id === p.id); return `<button class="pick" data-k="${p.k}" data-id="${p.id}">${ico(o.ic)}<b>${esc(o.nome)}</b><i>${p.k === "modelo" ? "Escolher" : "Usar arte"}</i></button>`; }).join("");
+  box.onclick = e => { const b = e.target.closest(".pick"); if(b) apply(b.dataset.k, b.dataset.id); };
+  d.append(box);
+ }
+ $("#msgs").scrollTop = 1e9;
+}
+function apply(k, id){
+ if(k === "modelo"){ pickModel(id); go(2); bubble("b", `Pronto, escolhi ${nameOf(k,id)}. Agora é só ver os detalhes.`); }
+ else if(!M() || M().tipo !== "personalizado") bubble("b", "Primeiro escolha um modelo personalizado, como caneca, chaveiro ou camiseta. Depois aplico a arte.");
+ else { pickArt(id); if(st.s !== 2) go(2); bubble("b", `Arte ${nameOf(k,id)} selecionada. Se quiser, escreva o texto da peça nos detalhes.`); }
+ quick();
+}
+async function say(text){
+ if(chat.busy) return;
+ chat.busy = true; bubble("u", text); chat.hist.push({role:"user", content:text});
+ const d = bubble("b", ""); d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+ let reply = "";
+ if(chat.ai){
+  try{
+   const conv = chat.hist.slice(-10);
+   conv[0] = {role:"user", content: instrucoes() + "\n\nMensagem do cliente: " + conv[0].content};
+   const opts = {cache:false, modelTier:"quick", onText: ({text}) => { if(text) render(d, text, false); }};
+   try{ if(st.foto && (await chat.ai.limits())?.images && conv.length === 1) opts.images = [st.foto]; }catch{}
+   reply = (await chat.ai(conv, opts)).text || "";
+  }catch(err){ if(err?.code === "not_granted") chat.ai = null; reply = err?.text || ""; }
+ }
+ if(!reply){ await new Promise(r => setTimeout(r, 350)); reply = local(text); }
+ chat.hist.push({role:"assistant", content:reply});
+ render(d, reply, true);
+ chat.busy = false;
+}
+function instrucoes(){
+ const m = M(), a = A();
+ return `Você é a assistente virtual da TM Crochê, ateliê brasileiro de crochê e personalizados. Ajude o cliente a escolher o MODELO e a ARTE do pedido, que depois é finalizado pelo WhatsApp com orçamento final.
+Regras: português do Brasil, tom acolhedor, no máximo 6 linhas, sem markdown. Ao sugerir um modelo escreva [[modelo:ID]], ao sugerir uma arte escreva [[arte:ID]], só com IDs da lista, no máximo 3. Não invente produtos, preços, prazos ou promoções; preços são "a partir de". Não use personagens nem marcas de terceiros; sugira temas originais. Não peça telefone nem endereço. Se houver imagem anexada, é a referência do cliente: comente o que dá para aproveitar dela.
+Modelos (id | linha | nome | a partir de | prazo | descrição):
+${MODELOS.map(x => `${x.id} | ${x.tipo} | ${x.nome} | R$ ${x.preco} | ${x.prazo} | ${x.desc}`).join("\n")}
+Artes (só para personalizados): ${ARTES.map(x => `${x.id} (${x.nome})`).join(", ")}
+Estilos: ${ESTILOS.join(", ")}. Entrega: ${CONFIG.entrega.join(", ")}.
+O cliente está na etapa "${PASSOS[st.s]}"; linha: ${st.tipo || "não escolhida"}; modelo: ${m ? m.nome : "nenhum"}; arte: ${a ? a.nome : "nenhuma"}.`;
+}
+
+/* respostas sem IA */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const SIN = {"mãe":["mae","mamae","sogra"],"pai":["pai","papai","sogro"],"avó":["avo","vovo"],"bebê":["bebe","recem","nenem","maternidade"],"criança":["crianca","filh","sobrinh","infantil"],"namorados":["namorad","marido","esposa","noiv","amor"],"casal":["casal","casamento","bodas"],"professora":["professor","escola","creche"],"empresa":["empresa","cliente","marca","funcionari","equipe","brinde"],"lembrancinha":["lembranc","convidad","padrinho"],"festa":["festa","aniversario","niver","batizado"],"amiga":["amig"],"pet":["pet","cachorr","gat"],"casa":["casa","cozinha","sala","banheiro","decor"],"inverno":["frio","inverno"],"presente":["presente"],"barato":["barat","economic","em conta"],"quantidade":["muitas","quantidade","unidades"]};
+function local(text){
+ const n = norm(text), tags = Object.entries(SIN).filter(([,w]) => w.some(x => n.includes(x))).map(([k]) => k);
+ const bm = n.match(/(?:r\$\s*|ate\s*)(\d{1,4})/) || n.match(/(\d{1,4})\s*reais/), budget = bm ? +bm[1] : null, m = M();
+ if(/prazo|demora|quantos dias/.test(n)) return m ? `O prazo da peça ${m.nome.toLowerCase()} é de ${m.prazo} úteis, contados da aprovação da arte e do pagamento.` : "Personalizados ficam prontos em 3 a 10 dias úteis; crochê leva de 3 a 25, conforme a peça.";
+ if(/frase/.test(n)) return "Algumas ideias:\n• Mãe, seu amor é meu lugar favorito\n• Café, fé e gratidão\n• Melhor pai do mundo, oficialmente\n• Ensinar é um ato de amor\n\nUse a arte [[arte:frase]] e escreva a frase nos detalhes.";
+ if(/estilo/.test(n)) return "Para presentes carinhosos, Delicado é o mais pedido. Para crianças e festas, Divertido ou Colorido. Para empresas, Minimalista ou Elegante.";
+ if(/arte|ideia|tema|estampa/.test(n)){ const r = rank(ARTES, tags).slice(0,3); return (tags.length ? `Para ${tags[0]}, estas artes ficam lindas:` : "As artes mais pedidas:") + "\n" + (r.length ? r : ARTES.slice(0,3)).map(a => `[[arte:${a.id}]]`).join("\n"); }
+ let pool = /croch/.test(n) ? MODELOS.filter(x => x.tipo === "croche") : /caneca|chaveiro|camiseta|personaliz/.test(n) ? MODELOS.filter(x => x.tipo === "personalizado") : st.tipo ? MODELOS.filter(x => x.tipo === st.tipo) : MODELOS;
+ if(budget) pool = pool.filter(x => x.preco <= budget);
+ if(!pool.length) return `Nessa linha não há peças até ${brl(budget)}. As mais em conta são [[modelo:chaveiro-mdf]] e [[modelo:chaveiro-acrilico]].`;
+ const best = rank(pool, tags).slice(0,3);
+ if(!tags.length && !budget) return "Me conta para quem é (mãe, criança, bebê, casal, empresa) e a ocasião. Se tiver um valor em mente, também ajuda. Os mais pedidos:\n" + pool.slice(0,3).map(x => `[[modelo:${x.id}]] a partir de ${brl(x.preco)}`).join("\n");
+ return "Minhas sugestões:\n" + best.map(x => `[[modelo:${x.id}]] a partir de ${brl(x.preco)}, ${x.prazo}`).join("\n");
+}
+const rank = (list, tags) => list.map(x => ({x, s: x.tags.filter(t => tags.includes(t)).length})).filter(o => o.s || !tags.length).sort((a,b) => b.s - a.s).map(o => o.x);
+
+go(0);
+}
+</script>
+</body>
+</html>
